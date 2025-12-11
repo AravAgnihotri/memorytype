@@ -1,0 +1,718 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <title>StudyType</title>
+  <style>
+    :root {
+      --bg: #1e1e22;
+      --bg-elevated: #2a2a30;
+      --text: #e6e6e6;
+      --muted: #8d8d96;
+      --accent: #c5a4ff;
+      --accent-soft: #e1d4ff;
+      --danger: #ff4d4d;
+      --linkedin: #0a66c2;
+    }
+
+    * { box-sizing: border-box; }
+
+    body {
+      margin: 0;
+      background-color: var(--bg);
+      color: var(--text);
+      font-family: "Inter", system-ui, -apple-system, BlinkMacSystemFont, sans-serif;
+      overflow-x: hidden;
+    }
+
+    /* HEADER / NAVBAR */
+    #navbar {
+      width: 100%;
+      height: 60px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 0 40px;
+      border-bottom: 1px solid #26262c;
+      position: sticky;
+      top: 0;
+      z-index: 10;
+      background: rgba(30, 30, 34, 0.96);
+      backdrop-filter: blur(10px);
+    }
+
+    #logo {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      font-weight: 700;
+      font-size: 22px;
+      color: var(--accent);
+    }
+
+    #logoSymbol {
+      width: 32px;
+      height: 32px;
+      border-radius: 8px;
+      border: 2px solid var(--accent);
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      font-weight: 900;
+      font-size: 14px;
+    }
+
+    #navRight {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      font-size: 14px;
+    }
+
+    .navLink {
+      cursor: pointer;
+      color: var(--accent);
+      text-decoration: none;
+      text-transform: lowercase;
+      letter-spacing: 0.04em;
+      font-weight: 500;
+      padding: 4px 0;
+    }
+    .navLink:hover { opacity: 0.8; }
+
+    /* LinkedIn-style button */
+    #linkedinBtn {
+      width: 26px;
+      height: 26px;
+      border-radius: 6px;
+      background: var(--linkedin);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-weight: 800;
+      font-size: 15px;
+      color: white;
+      text-decoration: none;
+    }
+    #linkedinBtn:hover { filter: brightness(1.06); }
+
+    /* MAIN WRAPPER */
+    #main {
+      max-width: 960px;
+      margin: 0 auto;
+      padding: 40px 24px 80px;
+    }
+
+    /* HERO / LANDING */
+    #heroWrapper {
+      margin-top: 20px;
+      text-align: center;
+    }
+
+    .tag {
+      display: inline-block;
+      padding: 3px 9px;
+      border-radius: 999px;
+      font-size: 11px;
+      text-transform: uppercase;
+      letter-spacing: 0.09em;
+      background: rgba(197, 164, 255, 0.12);
+      color: var(--accent-soft);
+      margin-bottom: 8px;
+    }
+
+    #heroTitle {
+      font-size: 42px;
+      font-weight: 300;
+      margin-bottom: 10px;
+    }
+
+    #heroHighlight {
+      color: var(--accent-soft);
+      font-weight: 500;
+    }
+
+    #heroSubtitle {
+      font-size: 18px;
+      color: var(--muted);
+      margin-bottom: 32px;
+    }
+
+    #heroSections {
+      display: flex;
+      gap: 20px;
+      justify-content: center;
+      align-items: stretch;
+      margin-bottom: 32px;
+      flex-wrap: wrap;
+    }
+
+    .heroCard {
+      background: #23232a;
+      border-radius: 14px;
+      padding: 18px 20px;
+      flex: 1 1 260px;
+      text-align: left;
+      border: 1px solid #2f2f36;
+    }
+
+    .heroCard h3 {
+      margin: 0 0 8px;
+      font-size: 16px;
+      font-weight: 600;
+      color: var(--accent-soft);
+    }
+
+    .heroCard p {
+      margin: 0;
+      font-size: 14px;
+      line-height: 1.5;
+      color: var(--muted);
+    }
+
+    #instructions {
+      font-size: 14px;
+      color: var(--muted);
+      text-align: center;
+      margin-bottom: 14px;
+    }
+
+    #setupArea {
+      text-align: center;
+      margin-bottom: 32px;
+    }
+
+    #inputBox {
+      width: 100%;
+      max-width: 620px;
+      height: 120px;
+      background: var(--bg-elevated);
+      border-radius: 12px;
+      border: 1px solid #34343c;
+      padding: 14px 16px;
+      color: var(--text);
+      font-size: 15px;
+      outline: none;
+      resize: vertical;
+    }
+    #inputBox::placeholder { color: #60606a; }
+
+    .primaryBtn {
+      background: var(--accent);
+      color: #141419;
+      font-weight: 700;
+      padding: 10px 20px;
+      border-radius: 999px;
+      border: none;
+      cursor: pointer;
+      margin-top: 16px;
+      font-size: 15px;
+      box-shadow: 0 6px 18px rgba(197, 164, 255, 0.25);
+    }
+    .primaryBtn:hover { filter: brightness(1.05); }
+
+    /* TYPING AREA */
+    #typingArea {
+      position: relative;
+      margin-top: 40px;
+      display: none;
+    }
+
+    #typingLineWrapper {
+      width: 100%;
+      text-align: center;
+      margin-top: 32px;
+    }
+
+    #displayBox {
+      position: relative;
+      display: inline-block;
+    }
+
+    #display {
+      font-size: 40px;
+      line-height: 58px;
+      font-weight: 300;
+      letter-spacing: 0.04em;
+      white-space: pre-wrap;
+    }
+
+    #display span.pending { color: #555560; }
+    #display span.correct { color: #ffffff; }
+    #display span.incorrect { color: var(--danger); }
+
+    #caret {
+      position: absolute;
+      width: 3px;
+      height: 1em;     /* match text height */
+      background: var(--accent);
+      animation: caretBlink 1s step-end infinite;
+    }
+
+    @keyframes caretBlink {
+      50% { opacity: 0; }
+    }
+
+    #hiddenInput {
+      opacity: 0;
+      position: fixed;
+      top: -100px;
+      left: -100px;
+    }
+
+    #lineLabel {
+      margin-top: 8px;
+      font-size: 13px;
+      color: var(--muted);
+      text-align: center;
+    }
+
+    /* End session button under typing line */
+    #endSessionBtn {
+      margin-top: 18px;
+      background: transparent;
+      color: var(--accent-soft);
+      border-radius: 999px;
+      border: 1px solid #3a3a42;
+      padding: 8px 16px;
+      font-size: 13px;
+      cursor: pointer;
+    }
+    #endSessionBtn:hover { background: #2f2f36; }
+
+    /* END SCREEN */
+    #endScreen {
+      display: none;
+      text-align: center;
+      margin-top: 120px;
+    }
+
+    #endTitle {
+      font-size: 40px;
+      font-weight: 300;
+      margin-bottom: 6px;
+    }
+
+    #endMistakesTotal {
+      font-size: 18px;
+      color: var(--muted);
+      margin-bottom: 8px;
+    }
+
+    #accuracyText {
+      font-size: 18px;
+      color: var(--accent-soft);
+      margin-bottom: 24px;
+    }
+
+    #confettiCanvas {
+      position: fixed;
+      top: 0;
+      left: 0;
+      pointer-events: none;
+      z-index: 5;
+    }
+
+    /* INFO MODAL */
+    #infoModalBackdrop {
+      position: fixed;
+      inset: 0;
+      background: rgba(10, 10, 15, 0.7);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      z-index: 20;
+    }
+
+    #infoModal {
+      background: #22222a;
+      border-radius: 16px;
+      padding: 20px 24px 18px;
+      max-width: 420px;
+      width: 90%;
+      border: 1px solid #363642;
+      box-shadow: 0 18px 40px rgba(0,0,0,0.45);
+    }
+
+    #infoModal h2 {
+      margin: 0 0 10px;
+      font-size: 20px;
+      font-weight: 500;
+    }
+
+    #infoModal p {
+      margin: 0 0 8px;
+      font-size: 14px;
+      color: var(--muted);
+      line-height: 1.6;
+    }
+
+    #infoClose {
+      margin-top: 10px;
+      font-size: 13px;
+      color: var(--accent-soft);
+      cursor: pointer;
+      text-align: right;
+    }
+    #infoClose:hover { opacity: 0.8; }
+
+    @media (max-width: 720px) {
+      #heroTitle { font-size: 32px; }
+      #display { font-size: 30px; line-height: 44px; }
+    }
+  </style>
+</head>
+<body>
+  <canvas id="confettiCanvas"></canvas>
+
+  <!-- NAVBAR -->
+  <header id="navbar">
+    <div id="logo">
+      <div id="logoSymbol">ST</div>
+      StudyType
+    </div>
+    <div id="navRight">
+      <span class="navLink" id="infoBtn">?</span>
+      <a
+        class="navLink"
+        href="https://aravs-personal-website.lovable.app/"
+        target="_blank"
+        rel="noopener noreferrer"
+      >Contact</a>
+      <a
+        id="linkedinBtn"
+        href="https://www.linkedin.com/in/arav-agnihotri-a4910b386/"
+        target="_blank"
+        rel="noopener noreferrer"
+      >in</a>
+    </div>
+  </header>
+
+  <!-- MAIN -->
+  <main id="main">
+    <!-- HERO / LANDING -->
+    <section id="heroWrapper">
+      <div class="tag">study tool</div>
+      <h1 id="heroTitle">
+        Study with your <span id="heroHighlight">keyboard.</span>
+      </h1>
+      <div id="heroSubtitle">
+        StudyType turns your notes into a typing test so you memorize
+        <strong>one line at a time</strong>.
+      </div>
+
+      <div id="heroSections">
+        <div class="heroCard">
+          <h3>How it helps</h3>
+          <p>
+            Typing your notes forces active recall instead of passive rereading.
+            Focusing on a single line keeps you locked in, builds real memory,
+            and makes long sessions feel like a challenge instead of a chore.
+          </p>
+        </div>
+        <div class="heroCard">
+          <h3>How to use it</h3>
+          <p>
+            Put each key idea on its own line below. Hit “Start session”.
+            StudyType hides your notes and shows one line at a time. Type from
+            memory. At the end you’ll see how many mistakes you made and your
+            accuracy.
+          </p>
+        </div>
+      </div>
+    </section>
+
+    <div id="instructions">
+      Tip: Use one sentence, definition, or concept per line.
+    </div>
+
+    <section id="setupArea">
+      <textarea
+        id="inputBox"
+        placeholder="Paste your study text here. Each newline becomes its own typing round."
+      ></textarea>
+      <br />
+      <button class="primaryBtn" type="button" onclick="startTest()">Start session</button>
+    </section>
+
+    <!-- TYPING AREA -->
+    <section id="typingArea">
+      <div id="typingLineWrapper">
+        <div id="displayBox">
+          <div id="display"></div>
+          <div id="caret"></div>
+        </div>
+        <div id="lineLabel"></div>
+        <button id="endSessionBtn" type="button">End session</button>
+      </div>
+      <input id="hiddenInput" />
+    </section>
+
+    <!-- END SCREEN -->
+    <section id="endScreen">
+      <h2 id="endTitle">Great job!</h2>
+      <div id="endMistakesTotal"></div>
+      <div id="accuracyText"></div>
+      <button class="primaryBtn" type="button" onclick="location.reload()">
+        Start New Session
+      </button>
+    </section>
+  </main>
+
+  <!-- INFO MODAL -->
+  <div id="infoModalBackdrop">
+    <div id="infoModal">
+      <div class="tag">about studytype</div>
+      <h2>What is StudyType?</h2>
+      <p>
+        StudyType is a focus tool for memorizing notes by typing them out
+        line by line. Instead of rereading, you actively recall each idea
+        and rebuild it from memory.
+      </p>
+      <p>
+        Paste your notes, hit <strong>Start session</strong>, and the original
+        text disappears. You’ll see one line at a time and type it out. At the
+        end you see how many mistakes you made and your accuracy.
+      </p>
+      <p>
+        Use it for vocab, definitions, history facts, or any text you want
+        locked into your brain.
+      </p>
+      <div id="infoClose">close</div>
+    </div>
+  </div>
+
+  <script>
+    // State
+    let lines = [];
+    let currentIndex = 0;
+    let target = "";
+    let totalMistakes = 0;
+    let totalUnits = 0; // total non-space characters counted
+
+    let lineMistakeFlags = [];
+    let currentLineFinalized = false;
+
+    const displayEl = document.getElementById("display");
+    const caretEl = document.getElementById("caret");
+    const hiddenInput = document.getElementById("hiddenInput");
+    const typingArea = document.getElementById("typingArea");
+    const heroWrapper = document.getElementById("heroWrapper");
+    const setupArea = document.getElementById("setupArea");
+    const instructionsEl = document.getElementById("instructions");
+    const lineLabelEl = document.getElementById("lineLabel");
+    const endSessionBtn = document.getElementById("endSessionBtn");
+
+    // Position caret next to given index
+    function positionCaret(index) {
+      const spans = displayEl.querySelectorAll("span");
+      if (!spans.length) return;
+
+      if (index < 0) index = 0;
+      if (index >= spans.length) index = spans.length - 1;
+
+      const spanRect = spans[index].getBoundingClientRect();
+      const displayRect = displayEl.getBoundingClientRect();
+
+      caretEl.style.left = (spanRect.left - displayRect.left) + "px";
+      caretEl.style.top = (spanRect.top - displayRect.top - 2) + "px";
+    }
+
+    // Render one logical line
+    function renderLine(text) {
+      displayEl.innerHTML = "";
+      for (const ch of text) {
+        const span = document.createElement("span");
+        span.textContent = ch;
+        span.className = "pending";
+        displayEl.appendChild(span);
+      }
+      positionCaret(0);
+    }
+
+    function initLineTracking(length) {
+      lineMistakeFlags = new Array(length).fill(false);
+      currentLineFinalized = false;
+    }
+
+    function countUnits(line) {
+      // count non-space characters
+      let c = 0;
+      for (const ch of line) if (ch !== " ") c++;
+      return c;
+    }
+
+    function startTest() {
+      const raw = document.getElementById("inputBox").value.trim();
+      if (!raw) return;
+
+      lines = raw
+        .split("\n")
+        .map(l => l.trim())
+        .filter(l => l.length > 0);
+
+      if (!lines.length) return;
+
+      currentIndex = 0;
+      totalMistakes = 0;
+      totalUnits = 0;
+
+      heroWrapper.style.display = "none";
+      setupArea.style.display = "none";
+      instructionsEl.style.display = "none";
+      typingArea.style.display = "block";
+
+      loadLine();
+
+      hiddenInput.value = "";
+      hiddenInput.focus();
+    }
+
+    function loadLine() {
+      target = lines[currentIndex] || "";
+      renderLine(target);
+      initLineTracking(target.length);
+
+      lineLabelEl.textContent = "Line " + (currentIndex + 1) + " of " + lines.length;
+
+      hiddenInput.value = "";
+      hiddenInput.oninput = handleTyping;
+    }
+
+    function handleTyping() {
+      if (hiddenInput.value.length > target.length) {
+        hiddenInput.value = hiddenInput.value.slice(0, target.length);
+      }
+
+      const typed = hiddenInput.value;
+      const spans = displayEl.querySelectorAll("span");
+
+      for (let i = 0; i < spans.length; i++) {
+        if (!typed[i]) {
+          spans[i].className = "pending";
+        } else if (typed[i] === target[i]) {
+          spans[i].className = "correct";
+        } else {
+          spans[i].className = "incorrect";
+          if (!lineMistakeFlags[i]) {
+            lineMistakeFlags[i] = true; // real mistake (first time)
+          }
+        }
+      }
+
+      positionCaret(typed.length);
+
+      // consider trimmed comparison to avoid trailing-space issues
+      if (typed.trimEnd() === target.trimEnd() && typed.length === target.length) {
+        finalizeCurrentLine();
+        currentIndex++;
+        if (currentIndex < lines.length) {
+          loadLine();
+        } else {
+          finishSession();
+        }
+      }
+    }
+
+    function finalizeCurrentLine() {
+      if (currentLineFinalized) return;
+      currentLineFinalized = true;
+
+      const mistakesForLine = lineMistakeFlags.filter(Boolean).length;
+      totalMistakes += mistakesForLine;
+
+      const unitsThisLine = countUnits(target);
+      totalUnits += unitsThisLine;
+    }
+
+    function finishSession() {
+      // make sure last line is finalized
+      finalizeCurrentLine();
+
+      typingArea.style.display = "none";
+
+      // compute accuracy
+      let accuracy = 100;
+      if (totalUnits > 0) {
+        const correctUnits = Math.max(totalUnits - totalMistakes, 0);
+        accuracy = Math.round((correctUnits / totalUnits) * 100);
+      }
+
+      document.getElementById("endMistakesTotal").textContent =
+        "Mistakes: " + totalMistakes;
+      document.getElementById("accuracyText").textContent =
+        "Accuracy: " + accuracy + "%";
+
+      document.getElementById("endScreen").style.display = "block";
+      startConfetti();
+    }
+
+    // End session early
+    endSessionBtn.addEventListener("click", () => {
+      finishSession();
+    });
+
+    // Confetti
+    function startConfetti() {
+      const canvas = document.getElementById("confettiCanvas");
+      const ctx = canvas.getContext("2d");
+
+      function resize() {
+        canvas.width = window.innerWidth;
+        canvas.height = window.innerHeight;
+      }
+      resize();
+      window.addEventListener("resize", resize);
+
+      const particles = [];
+      const COLORS = ["#c5a4ff", "#e1d4ff", "#ffffff"];
+
+      for (let i = 0; i < 250; i++) {
+        particles.push({
+          x: Math.random() * canvas.width,
+          y: Math.random() * canvas.height - canvas.height,
+          r: Math.random() * 5 + 2,
+          d: Math.random() * 2 + 1,
+          color: COLORS[Math.floor(Math.random() * COLORS.length)],
+        });
+      }
+
+      function draw() {
+        ctx.clearRect(0, 0, canvas.width, canvas.height);
+        particles.forEach(p => {
+          ctx.beginPath();
+          ctx.arc(p.x, p.y, p.r, 0, Math.PI * 2);
+          ctx.fillStyle = p.color;
+          ctx.fill();
+        });
+        update();
+        requestAnimationFrame(draw);
+      }
+
+      function update() {
+        particles.forEach(p => {
+          p.y += p.d;
+          if (p.y > canvas.height) {
+            p.y = -10;
+            p.x = Math.random() * canvas.width;
+          }
+        });
+      }
+
+      draw();
+    }
+
+    // INFO MODAL
+    const infoBackdrop = document.getElementById("infoModalBackdrop");
+    document.getElementById("infoBtn").onclick = () => {
+      infoBackdrop.style.display = "flex";
+    };
+    document.getElementById("infoClose").onclick = () => {
+      infoBackdrop.style.display = "none";
+    };
+    infoBackdrop.addEventListener("click", e => {
+      if (e.target === infoBackdrop) infoBackdrop.style.display = "none";
+    });
+  </script>
+</body>
+</html>
